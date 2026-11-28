@@ -1,0 +1,6 @@
+name: custom/local-vpn-whitelist
+description: "Whitelist overlay VPN range to avoid false positives"
+whitelist:
+  reason: "Trusted overlay VPN subnet"
+  cidr:
+    - "<VPN_SUBNET>"

@@ -1,0 +1,3 @@
+# Forward auth/authpriv logs to the central CrowdSec collector over UDP/514
+# Replace <COLLECTOR_IP> with the collector address before deploying.
+auth,authpriv.* @<COLLECTOR_IP>:514
