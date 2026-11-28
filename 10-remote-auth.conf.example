@@ -1,0 +1,15 @@
+# Receive remote auth/authpriv logs over UDP/514 on the CrowdSec collector
+# and sort them per source IP into /var/log/remote/<SOURCE_IP>/auth.log.
+module(load="imudp")
+input(type="imudp" port="514")
+
+template(
+  name="RemoteAuthLog"
+  type="string"
+  string="/var/log/remote/%FROMHOST-IP%/auth.log"
+)
+
+if ($fromhost-ip != "127.0.0.1") and ($syslogfacility-text == "auth" or $syslogfacility-text == "authpriv") then {
+  action(type="omfile" dynaFile="RemoteAuthLog" createDirs="on")
+  stop
+}

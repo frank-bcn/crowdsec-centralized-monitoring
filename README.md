@@ -31,7 +31,7 @@ Das Projekt umfasst:
 
 ## 🔐 Umgesetzte Arbeiten
 
-- **Zentrale Log-Weiterleitung (`rsyslog`):** Weiterleitung von SSH-/Authentifizierungs-Logs vom KVM-Host und den VMs an eine zentrale Collector-VM unter `/var/log/remote/<SOURCE_IP>/auth.log`.
+- **Zentrale Log-Weiterleitung (`rsyslog`):** Weiterleitung von SSH-/Authentifizierungs-Logs vom KVM-Host und den VMs an eine zentrale Collector-VM (`UDP/514`) und Ablage nach Quell-IP unter `/var/log/remote/<SOURCE_IP>/auth.log`.
 - **Firewall-Bouncer aktiviert:** Installation und Verifikation von `crowdsec-firewall-bouncer-iptables` (`ipset`-Liste + `CROWDSEC_CHAIN` in `iptables INPUT`), um bösartige IPs automatisch zu verwerfen.
 - **LAN- & VPN-Whitelisting:** Prüfung der Standard-Whitelists für private IPv4-Bereiche (`crowdsecurity/whitelists`) sowie Ergänzung einer eigenen lokalen Whitelist-Datei für das Overlay-VPN-Subnetz (`<VPN_SUBNET>`).
 - **Port- & Dienstprüfung:** Kontrolle lauschender Sockets (`ss -tulpn`), der `UFW`-Regeln sowie der Systemressourcen (`uptime`, `df -h`).
@@ -69,6 +69,7 @@ crowdsec-centralized-monitoring/
 │   └── workflows/
 │       └── shellcheck.yml
 ├── .gitignore
+├── 10-remote-auth.conf.example
 ├── 60-forward-auth.conf.example
 ├── crowdsec-check.sh
 ├── local-vpn-whitelist.yaml.example
