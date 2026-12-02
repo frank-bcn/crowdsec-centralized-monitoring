@@ -74,3 +74,10 @@ crowdsec-centralized-monitoring/
 ├── crowdsec-check.sh
 ├── local-vpn-whitelist.yaml.example
 └── README.md
+
+---
+
+## Täglicher Security-Report & Log-Rotation
+
+- **Ablauf:** Tägliche Ausführung um `10:00 Uhr` (`Europe/Berlin`) über `/etc/cron.d/daily-security-report` (ohne doppelte Jobs).
+- **Datenschutz:** Auswertung ohne PII, IPs oder Router-Daten mit Ausgabe in `/var/log/daily-security-report.log` und `logrotate` (`su root adm`, wöchentlich, `rotate 8`, `notifempty`).
